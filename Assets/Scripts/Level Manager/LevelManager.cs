@@ -8,18 +8,22 @@ public class LevelManager : MonoBehaviour
     public Transform container;
     public List<GameObject> levels;
 
-    [Header("Piece Manager")]
+    public List<LevelPieceBasedSetup> levelPieceBasedSetups;
+
+    /* in SO
     public int piecesNumberStart = 3;
     public List<LevelPieceBase> levelPiecesStart;
     public int piecesNumber = 5;
     public List<LevelPieceBase> levelPieces;
     public int piecesNumberEnd = 1;
     public List<LevelPieceBase> levelPiecesEnd;
+    */
     public float timeBetweenPieces = .3f;
-    private List<LevelPieceBase> _spawnedPieces;
 
-    private GameObject _currentLevel;
     private int _index;
+    [SerializeField] private List<LevelPieceBase> _spawnedPieces = new List<LevelPieceBase>();
+    private LevelPieceBasedSetup _currSetup;
+    private GameObject _currentLevel;
 
     private void Awake()
     {
@@ -31,20 +35,20 @@ public class LevelManager : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.D))
         {
-            SpawnNextLevel();
+            CombineLevelPiece();
         }
     }
 
     private void SpawnNextLevel()
     {
-        if(_currentLevel != null)
+        if (_currentLevel != null)
         {
             Destroy(_currentLevel);
             _index++;
 
-            if(_index >= levels.Count) 
+            if (_index >= levels.Count)
             {
-                ResetLevelIndex(); 
+                ResetLevelIndex();
             }
         }
 
@@ -64,8 +68,8 @@ public class LevelManager : MonoBehaviour
         var piece = list[Random.Range(0, list.Count)];
         var spawnedPiece = Instantiate(piece, container);
 
-        if (_spawnedPieces.Count > 0) 
-        { 
+        if (_spawnedPieces.Count > 0)
+        {
             var lastPiece = _spawnedPieces[_spawnedPieces.Count - 1];
             spawnedPiece.transform.position = lastPiece.endPiece.position;
         }
@@ -75,33 +79,57 @@ public class LevelManager : MonoBehaviour
 
     private void CombineLevelPiece()
     {
-        _spawnedPieces = new List<LevelPieceBase>();
+        CleanSpawnedPieces();
 
-        for (int i = 0; i < piecesNumberStart; i++)
+        if (_currSetup != null)
         {
-            CreateLevelPiece(levelPiecesStart);
+            _index++;
+
+            if (_index >= levelPieceBasedSetups.Count)
+            {
+                ResetLevelIndex();
+            }
         }
-        for (int i = 0; i < piecesNumber; i++)
+
+        _currSetup = levelPieceBasedSetups[_index];
+
+        for (int i = 0; i < _currSetup.piecesNumberStart; i++)
         {
-            CreateLevelPiece(levelPieces);
+            CreateLevelPiece(_currSetup.levelPiecesStart);
         }
-        for (int i = 0; i < piecesNumberEnd; i++)
+        for (int i = 0; i < _currSetup.piecesNumber; i++)
         {
-            CreateLevelPiece(levelPiecesEnd);
+            CreateLevelPiece(_currSetup.levelPieces);
         }
-        //StartCoroutine(CreateLevelPieceCoroutine());
+        for (int i = 0; i < _currSetup.piecesNumberEnd; i++)
+        {
+            CreateLevelPiece(_currSetup.levelPiecesEnd);
+        }
+        StartCoroutine(CreateLevelPieceCoroutine());
+    }
+
+    private void CleanSpawnedPieces()
+    {
+        for (int i = _spawnedPieces.Count -1; i >= 0; i--)
+        {
+            Destroy(_spawnedPieces[i].gameObject);
+        }
+
+        _spawnedPieces.Clear();
     }
 
     IEnumerator CreateLevelPieceCoroutine()
     {
         _spawnedPieces = new List<LevelPieceBase>();
 
-        for (int i = 0; i < piecesNumber; i++)
+        for (int i = 0; i < _currSetup.piecesNumber; i++)
         {
-            CreateLevelPiece(levelPieces);
+            CreateLevelPiece(_currSetup.levelPieces);
             yield return new WaitForSeconds(timeBetweenPieces);
         }
     }
     #endregion
 }
+
+
 

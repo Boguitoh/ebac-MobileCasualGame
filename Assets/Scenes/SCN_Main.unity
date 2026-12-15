@@ -433,7 +433,7 @@ Transform:
   m_GameObject: {fileID: 330585543}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1438824, y: -0.061488368, z: 0.008957794, w: 0.98764205}
-  m_LocalPosition: {x: 1.25, y: 5.7, z: -10}
+  m_LocalPosition: {x: 1.25, y: 5.7, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1086,7 +1086,7 @@ Transform:
   m_GameObject: {fileID: 645199805}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.3, z: 0}
+  m_LocalPosition: {x: 0, y: -0.3, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1214,7 +1214,7 @@ Transform:
   m_GameObject: {fileID: 966759335}
   serializedVersion: 2
   m_LocalRotation: {x: 0.1438824, y: -0.061488368, z: 0.008957794, w: 0.98764205}
-  m_LocalPosition: {x: 1.25, y: 5.7, z: -10}
+  m_LocalPosition: {x: 1.25, y: 5.7, z: -7}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2440,16 +2440,11 @@ MonoBehaviour:
   levels:
   - {fileID: 6016408847659269566, guid: 5a56079e25e7ea6439b6dd722ef54f5a, type: 3}
   - {fileID: 6016408847659269566, guid: 3a7a406f8567ff046a8cb09c0cef5366, type: 3}
-  piecesNumberStart: 3
-  levelPiecesStart:
-  - {fileID: 766894437279935143, guid: 922ef1b6d1444d74fa030d6b1766aa35, type: 3}
-  piecesNumber: 5
-  levelPieces:
-  - {fileID: 6222190953058472510, guid: 9d3cf59d202061a4ba0777e1087d6f5d, type: 3}
-  piecesNumberEnd: 1
-  levelPiecesEnd:
-  - {fileID: 766894437279935143, guid: 922ef1b6d1444d74fa030d6b1766aa35, type: 3}
-  timeBetweenPieces: 0.3
+  levelPieceBasedSetups:
+  - {fileID: 11400000, guid: 3ca6c9bdf319cd6459f644e759772689, type: 2}
+  - {fileID: 11400000, guid: 220b2e54dd15aaf439a748a150dd308a, type: 2}
+  timeBetweenPieces: 0.1
+  _spawnedPieces: []
 --- !u!4 &1876143370
 Transform:
   m_ObjectHideFlags: 0
