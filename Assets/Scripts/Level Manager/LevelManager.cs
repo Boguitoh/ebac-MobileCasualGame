@@ -28,7 +28,7 @@ public class LevelManager : MonoBehaviour
     private void Awake()
     {
         //SpawnNextLevel();
-        CombineLevelPiece();
+        //CombineLevelPiece();
     }
 
     private void Update()
@@ -79,7 +79,8 @@ public class LevelManager : MonoBehaviour
 
     private void CombineLevelPiece()
     {
-        CleanSpawnedPieces();
+        if (_spawnedPieces.Count > 0)
+            CleanSpawnedPieces();
 
         if (_currSetup != null)
         {
@@ -105,7 +106,8 @@ public class LevelManager : MonoBehaviour
         {
             CreateLevelPiece(_currSetup.levelPiecesEnd);
         }
-        StartCoroutine(CreateLevelPieceCoroutine());
+        
+        //StartCoroutine(CreateLevelPieceCoroutine());
     }
 
     private void CleanSpawnedPieces()
