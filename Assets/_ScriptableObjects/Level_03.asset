@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: abb48259ec5c9b54b86c19b994aeeb7a, type: 3}
   m_Name: Level_03
   m_EditorClassIdentifier: 
-  artType: 1
+  artType: 2
   levelPiecesStart:
   - {fileID: 766894437279935143, guid: 922ef1b6d1444d74fa030d6b1766aa35, type: 3}
   levelPieces:
@@ -20,5 +20,5 @@ MonoBehaviour:
   levelPiecesEnd:
   - {fileID: 766894437279935143, guid: 922ef1b6d1444d74fa030d6b1766aa35, type: 3}
   piecesNumberStart: 2
-  piecesNumber: 10
+  piecesNumber: 15
   piecesNumberEnd: 1

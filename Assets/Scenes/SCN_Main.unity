@@ -1360,6 +1360,57 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1030306049}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1051104218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1051104220}
+  - component: {fileID: 1051104219}
+  m_Layer: 0
+  m_Name: == ART MANAGER ==
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1051104219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051104218}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7523f6437f86cf4f9e5196df3c9dc7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  artSetups:
+  - artType: 0
+    gameObject: {fileID: 1140824384647008832, guid: 89ef35b4ab47da64b8b5ce42fe02a5c7, type: 3}
+  - artType: 1
+    gameObject: {fileID: 1620032183011207431, guid: 89c6383ff8331be45af58be4da259795, type: 3}
+  - artType: 2
+    gameObject: {fileID: 7090592409852265610, guid: 8f0929ad826bf1b4ea69903cd07558a1, type: 3}
+--- !u!4 &1051104220
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1051104218}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1089976216
 GameObject:
   m_ObjectHideFlags: 0
@@ -2441,8 +2492,9 @@ MonoBehaviour:
   - {fileID: 6016408847659269566, guid: 5a56079e25e7ea6439b6dd722ef54f5a, type: 3}
   - {fileID: 6016408847659269566, guid: 3a7a406f8567ff046a8cb09c0cef5366, type: 3}
   levelPieceBasedSetups:
-  - {fileID: 11400000, guid: 3ca6c9bdf319cd6459f644e759772689, type: 2}
   - {fileID: 11400000, guid: 220b2e54dd15aaf439a748a150dd308a, type: 2}
+  - {fileID: 11400000, guid: 3ca6c9bdf319cd6459f644e759772689, type: 2}
+  - {fileID: 11400000, guid: 2885818b1df37b740b5baa1cb847bfdd, type: 2}
   timeBetweenPieces: 0.1
   _spawnedPieces: []
 --- !u!4 &1876143370
@@ -2537,7 +2589,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   pastPosition: {x: 0, y: 0}
   velocity: 0.5
-  moveLimit: {x: -6, y: 6}
+  moveLimit: {x: -4, y: 4}
 --- !u!1 &2143327160
 GameObject:
   m_ObjectHideFlags: 0
@@ -2580,5 +2632,6 @@ SceneRoots:
   - {fileID: 645199806}
   - {fileID: 1876143370}
   - {fileID: 2143327161}
+  - {fileID: 1051104220}
   - {fileID: 377068292}
   - {fileID: 390484184}
