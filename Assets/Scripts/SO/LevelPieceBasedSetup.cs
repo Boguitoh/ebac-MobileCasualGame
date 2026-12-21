@@ -5,6 +5,8 @@ using UnityEngine;
 
 public class LevelPieceBasedSetup : ScriptableObject
 {
+    public ArtManager.ArtType artType;
+
     [Header("Piece Manager")]
     public List<LevelPieceBase> levelPiecesStart;
     public List<LevelPieceBase> levelPieces;
