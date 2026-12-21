@@ -111,7 +111,9 @@ public class LevelManager : MonoBehaviour
         {
             CreateLevelPiece(_currSetup.levelPiecesEnd);
         }
-        
+
+        ColorManager.instance.ChangeColorByType(_currSetup.artType);
+
         //StartCoroutine(CreateLevelPieceCoroutine());
     }
 
